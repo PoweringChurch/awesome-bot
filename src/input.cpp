@@ -7,6 +7,13 @@ bool input::awaiting_recal_input = false;
 bool stop_train_left = true;
 bool stop_train_right = true;
 
+/*  A - Cycle
+    X - Special for mode
+        > Matchloading toggles awaiting piece
+    Directions - recalibrate for respective directions based on input
+        > When not awaiting recal input, Left switches screens
+    Y - Enter recalibration mode
+*/ 
 void input::process_buttons()
 {
     if (awaiting_recal_input) {
@@ -30,12 +37,7 @@ void input::process_buttons()
         }
     }
     if (control.ButtonLeft.PRESSED) {
-        int screenZeroIdx = display::current_screen - 1;
-        display::current_screen = (screenZeroIdx - 1) % 2;
-    }
-    if (control.ButtonRight.PRESSED) {
-        int screenZeroIdx = display::current_screen - 1;
-        display::current_screen = (screenZeroIdx + 1) % 2;
+        display::current_screen = (display::current_screen % 2) + 1;
     }
     if (control.ButtonY.PRESSED) {
         awaiting_recal_input = true;

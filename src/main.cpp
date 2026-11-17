@@ -6,6 +6,7 @@
 #include "odom.h"
 #include "movement.h"
 #include "input.h"
+#include "display.h"
 
 using namespace vex;
 using namespace behavior;
@@ -42,6 +43,7 @@ int main() {
   comp.drivercontrol(usercontrol);
   pre_auton();
   while (true) {
-    wait(20, msec);
+    wait(500, msec);
+    display::draw_screen();
   }
 }

@@ -2,22 +2,6 @@
 
 using namespace devices;
 
-int display::current_screen = 1;
-void display::draw_screen() {
-    control.Screen.clearScreen();
-    control.Screen.setCursor(1,1);
-    control.Screen.print("<%s>", current_screen);
-    draw_active_mode(behavior::active_mode);
-
-    if (current_screen == 1) {
-        draw_odom_info(odom::confidence);
-    } else if (current_screen == 2) {
-        draw_movement_info(odom::position, odom::delta);
-    }
-    
-    draw_alerts();
-}
-
 void draw_active_mode(const behavior::control_mode &m)
 {
     std::string name; 
@@ -46,7 +30,7 @@ void draw_odom_info(const vector2& conf) {
     // draw x
     control.Screen.setCursor(2, 1);
     control.Screen.print("X CONF:%.1f", conf.x*100);
-    control.Screen.setCursor(2, 9);
+    control.Screen.setCursor(2, 16);
     std::string xWhat;
     if (conf.x < 0.6) {
         xWhat = "??";
@@ -61,7 +45,7 @@ void draw_odom_info(const vector2& conf) {
     // draw y
     control.Screen.setCursor(3, 1);
     control.Screen.print("Y CONF:%.1f", conf.y*100);
-    control.Screen.setCursor(3, 10);
+    control.Screen.setCursor(3, 16);
     std::string yWhat;
     if (conf.y < 0.6) {
         yWhat = "??";
@@ -85,4 +69,20 @@ void draw_alerts() {
         control.Screen.print("...");
         return;
     };
+}
+int display::current_screen = 1;
+void display::draw_screen() {
+    control.Screen.clearScreen();
+    control.Screen.setCursor(1,1);
+    control.Screen.print("<%.1f>", static_cast<float>(display::current_screen));
+
+    draw_active_mode(behavior::active_mode);
+
+    if (current_screen == 1) {
+        draw_odom_info(odom::confidence);
+    } else if (current_screen == 2) {
+        draw_movement_info(odom::position, odom::delta);
+    }
+    
+    draw_alerts();
 }

@@ -58,9 +58,8 @@ void behavior::set_mode(control_mode c) {
   active_mode = c;
 }
 void behavior::cycle_mode() {
-    int new_mode = (int)active_mode + 1;
-    set_mode((control_mode)(new_mode % 2));
-    if (active_mode == MATCH_LOAD) {
-        matchload::awaiting_piece = true;
-    }
+    active_mode = static_cast<control_mode>(
+        (static_cast<int>(active_mode) + 1) % 2
+    );
+
 }

@@ -1,5 +1,4 @@
 #include "odom.h"
-
 using namespace devices;
 
 namespace odom {
@@ -13,6 +12,7 @@ namespace odom {
 }
 
 void odom::initialize_odom() {
+    position = vector2(0,0);
     prev_left =
         (leftWheel1.position(rev) +
          leftWheel2.position(rev) +
@@ -57,11 +57,6 @@ void odom::update_odom() {
   position.y = clamp(position.y, 0, behavior::field_constants::fieldSize.y);
   heading = polar::normalize_angle(heading + theta);
 }
-#ifndef clamp
-double clamp(const double& value, const double& min, const double& max) {
-  return fmax(min, fmin(max, value));
-};
-#endif
 void odom::calculate_confidence() {
     float left_v1 = leftWheel1.velocity(percent);
     float left_v2 = leftWheel2.velocity(percent);

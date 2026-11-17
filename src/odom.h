@@ -5,6 +5,7 @@
 #include "polar.h"
 #include "math.h"
 #include "behavior.h"
+#include "shared.h"
 
 namespace odom {
     extern polar delta;

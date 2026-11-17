@@ -1,6 +1,7 @@
 #ifndef BOT_H
 #define BOT_H
 
+#include "shared.h"
 #include "devices.h"
 #include "odom.h"
 #include "vector2.h"

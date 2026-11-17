@@ -1,12 +1,6 @@
 #include "movement.h"
 
 using namespace devices;
-
-#ifndef clamp
-float clamp(float value, float min, float max) {
-  return fmax(min, fmin(max, value));
-}
-#endif
 bool movement::moveTo(vector2 target) {
   vector2 displacement = polar::toPolar(target - odom::position);
   float angleError = polar::normalize_angle(displacement.y - odom::heading);
@@ -28,7 +22,7 @@ bool movement::moveTo(vector2 target) {
   float rightVel = linearVelocity + angularVelocity * trackWidth / 2.0;
 
   // convert vel to motor percent
-  const float maxPodSpeed = 165.0;
+  const float maxPodSpeed = 6.0;
 
   int leftPercent = (int)clamp(
       (leftVel / maxPodSpeed) * 100.0,
