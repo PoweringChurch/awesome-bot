@@ -4,14 +4,18 @@ namespace devices {
     brain mainBrain = brain();
     controller control = controller(primary);
     
-    motor rightWheel1 = motor(PORT1, ratio6_1, false);
-    motor rightWheel2 = motor(PORT2, ratio6_1, false);
-    motor rightWheel3 = motor(PORT3, ratio6_1, false);
+    motor right_motor_1 = motor(PORT1, ratio6_1, false);
+    motor right_motor_2 = motor(PORT2, ratio6_1, false);
+    motor right_motor_3 = motor(PORT3, ratio6_1, false);
 
-    motor leftWheel1 = motor(PORT4, ratio6_1, false);
-    motor leftWheel2 = motor(PORT5, ratio6_1, false);
-    motor leftWheel3 = motor(PORT6, ratio6_1, false);
+    motor left_motor_1 = motor(PORT4, ratio6_1, false);
+    motor left_motor_2 = motor(PORT5, ratio6_1, false);
+    motor left_motor_3 = motor(PORT6, ratio6_1, false);
 
-    motor_group rightPod = motor_group(rightWheel1, rightWheel2, rightWheel3);
-    motor_group leftPod = motor_group(leftWheel1, leftWheel2, leftWheel3);
+    motor lift_motor1 = motor(PORT7, ratio18_1, false);
+    motor lift_motor2 = motor(PORT8, ratio18_1, false);
+
+    motor_group right_train = motor_group(right_motor_1, right_motor_2, right_motor_3);
+    motor_group left_train = motor_group(left_motor_1, left_motor_2, left_motor_3);
+    motor_group lift = motor_group(lift_motor1, lift_motor2);
 }

@@ -1,60 +1,59 @@
 #include "movement.h"
 
 using namespace devices;
-bool movement::moveTo(vector2 target) {
-  vector2 displacement = polar::toPolar(target - odom::position);
-  float angleError = polar::normalize_angle(displacement.y - odom::heading);
 
-  if ( displacement.x < moveAccThreshold / odom::confidence.x ) {
+pid linear_pid = pid(1,1,1);
+pid angular_pid = pid(1,1,1);
+bool movement::moveTo(const vector2& target, double dt) {
+  polar target_polar = polar::toPolar(target);
+  polar position_polar = polar::toPolar(odom::position);
+  polar displacement = polar::toPolar(target - odom::position);
+
+  float angleError = polar::normalize_angle(displacement.theta - odom::heading);
+
+  if ( displacement.r < move_acc_threshold / odom::confidence.x ) {
     return false;
   }
-  const float kP_linear = 2;
-  const float kP_angular = 3;
 
-  float linearVelocity = displacement.x * kP_linear;
-  float angularVelocity = angleError * kP_angular;
+  float linearVelocity = linear_pid.calculate(target_polar.r, position_polar.r, dt);
+  float angularVelocity = angular_pid.calculate(target_polar.theta, position_polar.theta, dt);
 
   // reduce forward velocity when not facing target
   linearVelocity *= fmax(0.0, cos(angleError));
 
   // differential drive movement
-  float leftVel = linearVelocity - angularVelocity * trackWidth / 2.0;
-  float rightVel = linearVelocity + angularVelocity * trackWidth / 2.0;
-
-  // convert vel to motor percent
-  const float maxPodSpeed = 6.0;
+  float leftVel = linearVelocity - angularVelocity * track_width / 2.0;
+  float rightVel = linearVelocity + angularVelocity * track_width / 2.0;
 
   int leftPercent = (int)clamp(
-      (leftVel / maxPodSpeed) * 100.0,
+      (leftVel / devices::max_motor_speed) * 100.0,
       -100, 100
   );
 
   int rightPercent = (int)clamp(
-      (rightVel / maxPodSpeed) * 100.0,
+      (rightVel / devices::max_motor_speed) * 100.0,
       -100, 100
   );
-  leftPod.setVelocity(leftPercent, percent);
-  rightPod.setVelocity(rightPercent, percent);
+  left_train.setVelocity(leftPercent, percent);
+  right_train.setVelocity(rightPercent, percent);
 
-  leftPod.spin(forward);
-  rightPod.spin(forward);
+  left_train.spin(forward);
+  right_train.spin(forward);
 
   return true;
 }
 
 // rotates to the bot to a specified angle. returns whether it spun the motors to rotate
-bool movement::rotateTo(double target) {
+bool movement::rotateTo(double target, double dt) {
   float angleError = polar::normalize_angle(target - odom::heading);;
   // if angle is within pi/36 (5 deg)
-  if (angleError < rotAccThreshold / odom::confidence.y) {
+  if (angleError < movement::rot_acc_threshold / odom::confidence.y) {
     return false;
   }
-  const float kP_angular = 3;
-
   // calculate velocities
-  float angularVelocity = angleError * kP_angular;
-  double leftVel = -angularVelocity * trackWidth / 2.0;
-  double rightVel = angularVelocity * trackWidth / 2.0;
+  float angularVelocity = angular_pid.calculate(target, odom::heading, dt);
+  double leftVel = -angularVelocity * track_width / 2.0;
+  double rightVel = angularVelocity * track_width / 2.0;
 
   // convert vel to percent
   const float maxPodSpeed = 360.0;
@@ -67,11 +66,11 @@ bool movement::rotateTo(double target) {
       -100, 100
   );
 
-  leftPod.setVelocity(leftPercent, percent);
-  rightPod.setVelocity(rightPercent, percent);
+  left_train.setVelocity(leftPercent, percent);
+  right_train.setVelocity(rightPercent, percent);
 
-  leftPod.spin(forward);
-  rightPod.spin(forward);
+  left_train.spin(forward);
+  right_train.spin(forward);
 
   return true;
 }

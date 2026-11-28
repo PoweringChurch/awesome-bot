@@ -14,16 +14,18 @@ void draw_active_mode(const behavior::control_mode &m)
     control.Screen.print("%s", name.c_str());
 }
 
-void draw_movement_info(const vector2& pos, const polar& delt)
+void draw_movement_info(const vector2& pos, const double& heading, const polar& delt)
 {
     control.Screen.setCursor(3, 1);
     control.Screen.print("X:%.1f", pos.x);
-    control.Screen.setCursor(3, 9);
+    control.Screen.setCursor(3, 7);
     control.Screen.print("Y:%.1f", pos.y);
+    control.Screen.setCursor(3, 13);
+    control.Screen.print("T:%.1f", heading * 57.29578);
     control.Screen.setCursor(2, 1);
     control.Screen.print("dR:%.1f", delt.r);
     control.Screen.setCursor(2, 9);
-    control.Screen.print("dT:%.1f", delt.theta);
+    control.Screen.print("dT:%.1f", delt.theta * 57.29578);
 }
 
 void draw_odom_info(const vector2& conf) {
@@ -81,7 +83,7 @@ void display::draw_screen() {
     if (current_screen == 1) {
         draw_odom_info(odom::confidence);
     } else if (current_screen == 2) {
-        draw_movement_info(odom::position, odom::delta);
+        draw_movement_info(odom::position, odom::heading, odom::delta);
     }
     
     draw_alerts();

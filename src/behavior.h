@@ -14,7 +14,7 @@ namespace behavior {
 
     namespace matchload {
         extern bool awaiting_piece;
-        void process();
+        void process(double dt);
     };
     
     void set_mode(control_mode c);

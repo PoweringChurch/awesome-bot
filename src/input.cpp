@@ -13,20 +13,31 @@ bool stop_train_right = true;
     Directions - recalibrate for respective directions based on input
         > When not awaiting recal input, Left switches screens
     Y - Enter recalibration mode
+        > If awaiting recal input, sets the current position as the new min for the 
 */ 
-void input::process_buttons()
+void input::process_buttons(double dt)
 {
     if (awaiting_recal_input) {
-        double half_base = wheelBase / 2;
+        const double half_base = wheel_base / 2;
         if (control.ButtonRight.PRESSED) {
             odom::recalibrate_x(behavior::field_constants::fieldSize.x - half_base, 0);
-        } else if (control.ButtonUp.PRESSED) {
+        }
+        if (control.ButtonUp.PRESSED) {
             odom::recalibrate_y(half_base, M_PI_2);
-        } else if (control.ButtonLeft.PRESSED) {
+        }
+        if (control.ButtonLeft.PRESSED) {
             odom::recalibrate_x(half_base, M_PI);
-        } else if (control.ButtonDown.PRESSED) {
+        }
+        if (control.ButtonDown.PRESSED) {
             odom::recalibrate_y(behavior::field_constants::fieldSize.y - half_base, M_3PI_4);
-        } 
+        }
+        if (control.ButtonB.PRESSED) {
+            lift::recalibrate_min();
+        }
+        if (control.ButtonY.PRESSED) {
+            awaiting_recal_input = false;
+        }
+        return;
     }
     if (control.ButtonA.PRESSED) { 
         behavior::cycle_mode(); 
@@ -39,17 +50,25 @@ void input::process_buttons()
     if (control.ButtonLeft.PRESSED) {
         display::current_screen = (display::current_screen % 2) + 1;
     }
+    // enter recal
     if (control.ButtonY.PRESSED) {
         awaiting_recal_input = true;
     }
+    // lift controls
+    if (control.ButtonR1.pressing()) {
+        lift::moveTo(1.0, dt);
+    }
+    if (control.ButtonR2.pressing()) {
+        lift::moveTo(0.0, dt);
+    }
 }
-void input::process_axes() {
+void input::process_axes(double dt) {
     int trainLeftSpeed = control.Axis3.position() - control.Axis1.position();
     int trainRightSpeed = -control.Axis3.position() - control.Axis1.position();
     if (trainLeftSpeed < deadband && trainLeftSpeed > -deadband) {
         if (stop_train_left)
         {
-        leftPod.stop();
+        left_train.stop();
         stop_train_left = false;
         } else {
         stop_train_left = true;
@@ -57,15 +76,15 @@ void input::process_axes() {
     }
     if (trainRightSpeed < deadband && trainRightSpeed > -deadband) {
         if (stop_train_right) {
-        rightPod.stop();
+        right_train.stop();
         stop_train_right = false;
         } else {
         stop_train_right = true;
         }
     }
 
-    leftPod.setVelocity(trainLeftSpeed, percent);
-    leftPod.spin(forward);
-    rightPod.setVelocity(trainRightSpeed, percent);
-    rightPod.spin(forward);
+    left_train.setVelocity(trainLeftSpeed, percent);
+    left_train.spin(forward);
+    right_train.setVelocity(trainRightSpeed, percent);
+    right_train.spin(forward);
 }

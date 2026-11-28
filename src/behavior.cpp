@@ -7,7 +7,7 @@ game_team behavior::team = RED;
 control_mode behavior::active_mode = DRIVER_CONTROL;
 bool matchload::awaiting_piece = false;
 
-void matchload::process()
+void matchload::process(double dt)
 {
   if (awaiting_piece)
   {
@@ -19,18 +19,18 @@ void matchload::process()
       matchloaders[0] = blueMatchloader1;
       matchloaders[1] = blueMatchloader2;
     }
-    vector2 displace1 = polar::toPolar(odom::position - matchloaders[0]);
-    vector2 displace2 = polar::toPolar(odom::position - matchloaders[1]);
+    polar displace1 = polar::toPolar(odom::position - matchloaders[0]);
+    polar displace2 = polar::toPolar(odom::position - matchloaders[1]);
 
     // if matchloader 1 is nearer than matchloader 2
     bool reorient = false;
-    if (displace1.x < displace2.x) {
-      reorient = !movement::moveTo(matchloaders[0]);
+    if (displace1.r < displace2.r) {
+      reorient = !movement::moveTo(matchloaders[0], dt);
     } else {
-      reorient = !movement::moveTo(matchloaders[1]);
+      reorient = !movement::moveTo(matchloaders[1], dt);
     }
     if (reorient) {
-      movement::rotateTo(0);
+      movement::rotateTo(0, dt);
     }
   } else {
     vector2 goals[2];
@@ -41,16 +41,16 @@ void matchload::process()
       goals[0] = blueGoal1;
       goals[1] = blueGoal2;
     }
-    vector2 displace1 = polar::toPolar(odom::position - goals[0]);
-    vector2 displace2 = polar::toPolar(odom::position - goals[1]);
+    polar displace1 = polar::toPolar(odom::position - goals[0]);
+    polar displace2 = polar::toPolar(odom::position - goals[1]);
     bool reorient = false;
-    if (displace1.x < displace2.x) {
-      reorient = !movement::moveTo(goals[0]);
+    if (displace1.r < displace2.r) {
+      reorient = !movement::moveTo(goals[0], dt);
     } else {
-      reorient = !movement::moveTo(goals[1]);
+      reorient = !movement::moveTo(goals[1], dt);
     }
     if (reorient) {
-      movement::rotateTo(0);
+      movement::rotateTo(0, dt);
     }
   }
 }

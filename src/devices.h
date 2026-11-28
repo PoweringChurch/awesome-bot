@@ -8,23 +8,30 @@ namespace devices {
     extern brain mainBrain;
     extern controller control;
 
-    extern motor rightWheel1;
-    extern motor rightWheel2;
-    extern motor rightWheel3;
-    extern motor leftWheel1;
-    extern motor leftWheel2;
-    extern motor leftWheel3;
+    extern motor right_motor_1;
+    extern motor right_motor_2;
+    extern motor right_motor_3;
+    extern motor_group right_train;
 
-    extern motor_group rightPod;
-    extern motor_group leftPod;
+    extern motor left_motor_1;
+    extern motor left_motor_2;
+    extern motor left_motor_3;
+    extern motor_group left_train;
+
+    extern motor lift_motor1;
+    extern motor lift_motor2;
+    extern motor_group lift_motors;
+
 
     // how much distance is travelled in one spin of the wheels
-    const double wheelTravel = 260;
+    const double wheel_travel = 260;
     // distance between left and right wheels
-    const double trackWidth = 380;
+    const double track_width = 380;
     // distance between front and back wheels
-    const double wheelBase = 216;
+    const double wheel_base = 216;
     // 36t : 60t gears
-    const double gearRatio = 0.6;
+    const double gear_ratio = 0.6;
+    const float max_motor_speed = 100.0;
+
 }
 #endif

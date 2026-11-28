@@ -18,6 +18,7 @@ void pre_auton() {
   odom::recalibrate_x(0, 0);
   odom::recalibrate_y(0, 0);
   odom::initialize_odom();
+  lift::recalibrate_min();
   set_mode(DRIVER_CONTROL);
 }
 
@@ -28,11 +29,11 @@ void usercontrol(void) {
   while (1) {
     switch (active_mode)
     {
-      case (MATCH_LOAD): matchload::process(); break;
-      case (DRIVER_CONTROL): input::process_axes(); break;
+      case (MATCH_LOAD): matchload::process(input::processms); break;
+      case (DRIVER_CONTROL): input::process_axes(input::processms); break;
       default: break;
     }
-    input::process_buttons();
+    input::process_buttons(input::processms);
     wait(input::processms, msec);
     odom::update_odom();
     odom::calculate_confidence();
@@ -43,7 +44,7 @@ int main() {
   comp.drivercontrol(usercontrol);
   pre_auton();
   while (true) {
-    wait(500, msec);
+    wait(250, msec);
     display::draw_screen();
   }
 }
