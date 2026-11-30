@@ -10,37 +10,35 @@ void lift::recalibrate_min() {
     rel_max = lift::rel_min + lift::max_revs;
 }
 
-pid lift_pid = pid(1,1,1);
-bool lift::moveTo(double percen, double dt) {
+pid lift_pid = pid(10500,0,80000);
+bool lift::moveTo(double percen, double dt, bool shutup) {
     double target = lift::rel_min + (percen * lift::max_revs);
 
     double position = lift_motor1.position(vex::rev);
-    double displacement = target - position;
+    double displacement = fabs(target - position);
 
     // Check if target has been reached
     if ((displacement) < move_acc_threshold) {
+        if (!shutup)
+            printf("reached w/ a displacement of %0.3f (%0.3f - %0.3f)\n", displacement, target, position);
         lift_motors.stop(vex::brake);
         return false;
     }
 
-    // Calculate PID output
+    // calculate PID output
     float velocity = lift_pid.calculate(target, position, dt);
 
-    // Convert PID output to motor percentage
-    int vel_percent = static_cast<int>(clamp(
+    // convert PID output to motor percentage
+    double vel_percent = clamp(
         (velocity / entered_devices::max_motor_speed) * 100.0,
         -100.0,
         100.0
-    ));
+    );
+    if (!shutup)
+        printf("vel percent: %0.3f, err: %0.3f \n", vel_percent, position - target );
 
-    lift_motors.setVelocity(std::abs(vel_percent), vex::percent);
-
-    // Set motor direction
-    if (vel_percent > 0) {
-        lift_motors.spin(vex::forward);
-    } else if (vel_percent < 0) {
-        lift_motors.spin(vex::reverse);
-    }
+    lift_motors.setVelocity(vel_percent, vex::percent);
+    lift_motors.spin(vex::forward);
 
     return true;
 }

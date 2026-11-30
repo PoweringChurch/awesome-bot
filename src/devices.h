@@ -31,7 +31,7 @@ namespace entered_devices {
     const double wheel_base = 216;
     // 36t : 60t gears
     const double gear_ratio = 0.6;
-    const float max_motor_speed = 200.0;
+    const float max_motor_speed = 5500;
 
 }
 #endif

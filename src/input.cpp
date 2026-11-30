@@ -55,11 +55,12 @@ void input::process_buttons(double dt)
         awaiting_recal_input = true;
     }
     // lift controls
-    if (control.ButtonUp.pressing()) {
-        lift::moveTo(1.0, dt);
-    }
-    if (control.ButtonDown.pressing()) {
-        lift::moveTo(0.0, dt);
+    if (control.ButtonR1.pressing()) {
+        lift::moveTo(1.0, dt, false);
+    } else if (control.ButtonR2.pressing()) {
+        lift::moveTo(0.0, dt, false);
+    } else {
+        lift::moveTo(lift_motor1.position(vex::rev) / lift::rel_max, dt, true);
     }
 }
 void input::process_axes(double dt) {

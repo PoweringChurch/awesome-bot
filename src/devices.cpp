@@ -12,8 +12,8 @@ namespace entered_devices {
     motor left_motor_2 = motor(PORT5, ratio6_1, false);
     motor left_motor_3 = motor(PORT6, ratio6_1, false);
 
-    motor lift_motor1 = motor(PORT9, ratio18_1, true);
-    motor lift_motor2 = motor(PORT10, ratio18_1, false);
+    motor lift_motor1 = motor(PORT11, ratio18_1, true);
+    motor lift_motor2 = motor(PORT12, ratio18_1, false);
 
     motor_group right_train = motor_group(right_motor_1, right_motor_2, right_motor_3);
     motor_group left_train = motor_group(left_motor_1, left_motor_2, left_motor_3);

@@ -40,6 +40,7 @@ void usercontrol(void) {
   }
 }
 int main() {
+  // this doesnt print at all vv
   comp.autonomous(autonomous);
   comp.drivercontrol(usercontrol);
   pre_auton();
