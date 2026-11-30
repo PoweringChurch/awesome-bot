@@ -4,23 +4,23 @@
 #include "vex.h"
 using namespace vex;
 
-namespace devices {
-    extern brain mainBrain;
-    extern controller control;
+namespace entered_devices {
+    extern vex::brain mainBrain;
+    extern vex::controller control;
 
-    extern motor right_motor_1;
-    extern motor right_motor_2;
-    extern motor right_motor_3;
-    extern motor_group right_train;
+    extern vex::motor right_motor_1;
+    extern vex::motor right_motor_2;
+    extern vex::motor right_motor_3;
+    extern vex::motor_group right_train;
 
-    extern motor left_motor_1;
-    extern motor left_motor_2;
-    extern motor left_motor_3;
-    extern motor_group left_train;
+    extern vex::motor left_motor_1;
+    extern vex::motor left_motor_2;
+    extern vex::motor left_motor_3;
+    extern vex::motor_group left_train;
 
-    extern motor lift_motor1;
-    extern motor lift_motor2;
-    extern motor_group lift_motors;
+    extern vex::motor lift_motor1;
+    extern vex::motor lift_motor2;
+    extern vex::motor_group lift_motors;
 
 
     // how much distance is travelled in one spin of the wheels
@@ -31,7 +31,7 @@ namespace devices {
     const double wheel_base = 216;
     // 36t : 60t gears
     const double gear_ratio = 0.6;
-    const float max_motor_speed = 100.0;
+    const float max_motor_speed = 200.0;
 
 }
 #endif

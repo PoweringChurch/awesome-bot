@@ -1,6 +1,7 @@
 #include "movement.h"
 
-using namespace devices;
+using namespace entered_devices;
+using namespace vex;
 
 pid linear_pid = pid(1,1,1);
 pid angular_pid = pid(1,1,1);
@@ -26,19 +27,19 @@ bool movement::moveTo(const vector2& target, double dt) {
   float rightVel = linearVelocity + angularVelocity * track_width / 2.0;
 
   int leftPercent = (int)clamp(
-      (leftVel / devices::max_motor_speed) * 100.0,
+      (leftVel / entered_devices::max_motor_speed) * 100.0,
       -100, 100
   );
 
   int rightPercent = (int)clamp(
-      (rightVel / devices::max_motor_speed) * 100.0,
+      (rightVel / entered_devices::max_motor_speed) * 100.0,
       -100, 100
   );
-  left_train.setVelocity(leftPercent, percent);
-  right_train.setVelocity(rightPercent, percent);
+  left_train.setVelocity(leftPercent, vex::percent);
+  right_train.setVelocity(rightPercent, vex::percent);
 
-  left_train.spin(forward);
-  right_train.spin(forward);
+  left_train.spin(vex::forward);
+  right_train.spin(vex::forward);
 
   return true;
 }
@@ -66,11 +67,11 @@ bool movement::rotateTo(double target, double dt) {
       -100, 100
   );
 
-  left_train.setVelocity(leftPercent, percent);
-  right_train.setVelocity(rightPercent, percent);
+  left_train.setVelocity(leftPercent, vex::percent);
+  right_train.setVelocity(rightPercent, vex::percent);
 
-  left_train.spin(forward);
-  right_train.spin(forward);
+  left_train.spin(vex::forward);
+  right_train.spin(vex::forward);
 
   return true;
 }

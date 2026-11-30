@@ -1,6 +1,6 @@
 #include "input.h"
 
-using namespace devices;
+using namespace entered_devices;
 
 bool input::awaiting_recal_input = false;
 
@@ -55,16 +55,17 @@ void input::process_buttons(double dt)
         awaiting_recal_input = true;
     }
     // lift controls
-    if (control.ButtonR1.pressing()) {
+    if (control.ButtonUp.pressing()) {
         lift::moveTo(1.0, dt);
     }
-    if (control.ButtonR2.pressing()) {
+    if (control.ButtonDown.pressing()) {
         lift::moveTo(0.0, dt);
     }
 }
 void input::process_axes(double dt) {
     int trainLeftSpeed = control.Axis3.position() - control.Axis1.position();
     int trainRightSpeed = -control.Axis3.position() - control.Axis1.position();
+
     if (trainLeftSpeed < deadband && trainLeftSpeed > -deadband) {
         if (stop_train_left)
         {
@@ -82,7 +83,7 @@ void input::process_axes(double dt) {
         stop_train_right = true;
         }
     }
-
+    
     left_train.setVelocity(trainLeftSpeed, percent);
     left_train.spin(forward);
     right_train.setVelocity(trainRightSpeed, percent);

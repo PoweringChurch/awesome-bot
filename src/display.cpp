@@ -1,6 +1,6 @@
 #include "display.h"
 
-using namespace devices;
+using namespace entered_devices;
 
 void draw_active_mode(const behavior::control_mode &m)
 {

@@ -7,9 +7,9 @@
 
 namespace lift {
     const float move_acc_threshold = 0.2f;
-    const float max_revs = 5; // currently completely arbitrary
-    double rel_max = max_revs;
-    double rel_min;
+    const float max_revs = 3.5; // currently completely arbitrary
+    extern double rel_max;
+    extern double rel_min;
     void recalibrate_min();
     // moves the lift to a specified height, passed as a percentage of the max height. returns whether it spun the motors to move
     bool moveTo(double percent, double dt);

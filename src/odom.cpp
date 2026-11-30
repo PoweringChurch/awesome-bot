@@ -1,5 +1,5 @@
 #include "odom.h"
-using namespace devices;
+using namespace entered_devices;
 
 namespace odom {
   polar delta = polar(0,0);

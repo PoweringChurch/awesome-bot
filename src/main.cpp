@@ -10,7 +10,7 @@
 
 using namespace vex;
 using namespace behavior;
-using namespace devices;
+using namespace entered_devices;
 
 competition comp;
 
