@@ -3,7 +3,7 @@ using namespace entered_devices;
 
 namespace odom {
   polar delta = polar(0,0);
-  vector2 position = vector2(0,0);
+  vector2 position = entered_devices::start_position;
   vector2 confidence = vector2(0,0);
   double heading = 0;
 

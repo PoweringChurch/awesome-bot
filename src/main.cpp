@@ -1,12 +1,13 @@
 // 70649F Golden Hand Maidens
 #include "vex.h"
-#include "vector2.h"
 #include "behavior.h"
 #include "devices.h"
 #include "odom.h"
 #include "movement.h"
 #include "input.h"
 #include "display.h"
+#include "pneumatic_claw.h"
+#include "lift.h"
 
 using namespace vex;
 using namespace behavior;
@@ -21,20 +22,20 @@ void pre_auton() {
   lift::recalibrate_min();
   set_mode(DRIVER_CONTROL);
 }
-
 void autonomous(void) {
 }
-
+const int processms = 20;
 void usercontrol(void) {
   while (1) {
     switch (active_mode)
     {
-      case (MATCH_LOAD): matchload::process(input::processms); break;
-      case (DRIVER_CONTROL): input::process_axes(input::processms); break;
+      case (MATCH_LOAD): matchload::process(processms); break;
       default: break;
     }
-    input::process_buttons(input::processms);
-    wait(input::processms, msec);
+    input::process_axes(processms);
+    input::process_buttons(processms);
+    claw::process_queue_command();
+    wait(processms, msec);
     odom::update_odom();
     odom::calculate_confidence();
   }

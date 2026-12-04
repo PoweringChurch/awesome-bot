@@ -2,8 +2,7 @@
 #define BEHAVIOR_H
 
 #include "vector2.h"
-#include "polar.h"
-#include "movement.h"
+
 
 namespace behavior {
     enum control_mode { DRIVER_CONTROL, MATCH_LOAD};

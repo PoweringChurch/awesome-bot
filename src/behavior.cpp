@@ -1,4 +1,6 @@
 #include "behavior.h"
+#include "polar.h"
+#include "movement.h"
 
 using namespace behavior;
 using namespace field_constants;
